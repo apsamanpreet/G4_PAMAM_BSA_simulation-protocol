@@ -1,0 +1,48 @@
+; nvt_100ps.mdp
+define                  = -DDPOSRES -DDPOSRES_G4
+
+integrator              = md
+dt                      = 0.001
+nsteps                  = 100000       ; 100 ps
+
+nstxout-compressed      = 1000         ; 1 ps
+nstxout                 = 0
+nstvout                 = 0
+nstfout                 = 0
+nstcalcenergy           = 100
+nstenergy               = 100
+nstlog                  = 100
+
+cutoff-scheme           = Verlet
+nstlist                 = 20
+rlist                   = 1.2
+
+vdwtype                 = Cut-off
+vdw-modifier            = Force-switch
+rvdw_switch             = 1.0
+rvdw                    = 1.2
+
+coulombtype             = PME
+rcoulomb                = 1.2
+fourierspacing          = 0.12
+
+pbc                     = xyz
+
+tcoupl                  = v-rescale
+tc_grps                 = Protein_Dendrimer Water_and_ions
+tau_t                   = 1.0             1.0
+ref_t                   = 303.15          303.15
+
+pcoupl                  = no
+
+constraints             = h-bonds
+constraint_algorithm    = LINCS
+lincs-iter              = 1
+lincs-order             = 4
+continuation            = yes
+
+;nstcomm                 = 100
+comm_mode               = none
+;comm_grps               = System
+
+gen-vel                 = no

@@ -1,0 +1,27 @@
+; ions.mdp - for genion with G4 PAMAM dendrimer + BSA system
+; This is only used for a single-step energy minimization to add ions
+; so settings don't need to be production-quality, but should be physically reasonable
+
+integrator    = steep       ; steepest descent minimization
+emtol         = 1000.0      ; kJ/mol/nm - loose tolerance is fine for ion insertion
+emstep        = 0.01
+nsteps        = 50000       ; allow enough steps (genion only needs 1, but good practice)
+
+; Neighbor searching
+nstlist       = 1
+cutoff-scheme = Verlet
+ns_type       = grid
+
+; Electrostatics
+coulombtype   = PME         ; use PME instead of cutoff - more appropriate for charged system
+rcoulomb      = 1.2         ; nm
+
+; VdW
+rvdw          = 1.2         ; nm
+DispCorr      = EnerPres    ; dispersion correction for pressure/energy
+
+; Constraints - none needed for ion insertion step
+constraints   = none
+
+; PBC
+pbc           = xyz

@@ -1,0 +1,66 @@
+; npt_100ps.mdp
+; First restrained NPT equilibration: BSA + lipid interface restrained
+; CHARMM36 + TIP3P, 303.15 K, 1 bar, semi-isotropic coupling
+
+; Position restraints
+define                  = -DDPOSRES -DDPOSRES_G4
+
+; Run parameters
+integrator              = md
+dt                      = 0.001          ; 1 fs
+nsteps                  = 100000         ; 100 ps
+
+; Output control
+nstxout-compressed      = 1000           ; every 1 ps
+nstxout                 = 0
+nstvout                 = 0
+nstfout                 = 0
+nstcalcenergy           = 100
+nstenergy               = 100
+nstlog                  = 100
+
+; Neighbor searching
+cutoff-scheme           = Verlet
+nstlist                 = 20
+rlist                   = 1.2
+
+; van der Waals: CHARMM-style force switch
+vdwtype                 = Cut-off
+vdw-modifier            = Force-switch
+rvdw_switch             = 1.0
+rvdw                    = 1.2
+
+; Electrostatics
+coulombtype             = PME
+rcoulomb                = 1.2
+fourierspacing          = 0.12
+
+; Boundary conditions
+pbc                     = xyz
+
+; Temperature coupling
+tcoupl                  = v-rescale
+tc_grps                 = Protein_Dendrimer Water_and_ions
+tau_t                   = 1.0             1.0
+ref_t                   = 303.15          303.15
+
+; Pressure coupling: initial membrane-safe NPT
+pcoupl                  = C-rescale
+pcoupltype              = isotropic
+tau_p                   = 2.0
+ref_p                   = 1.0             1.0
+compressibility         = 4.5e-5          4.5e-5
+refcoord_scaling        = com
+
+; Constraints
+constraints             = h-bonds
+constraint_algorithm    = LINCS
+lincs-iter              = 1
+lincs-order             = 4
+
+; Continue from restrained NVT checkpoint
+continuation            = yes
+gen-vel                 = no
+
+; Do not remove COM motion during this restrained stage
+comm_mode               = none
