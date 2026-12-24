@@ -2,7 +2,7 @@
 
 **System directory:** `1dendrimer_protein`
 **Job script:** `job_g4bsa.sh`
-**Prepared by:** Aman (PhD candidate, ICSC PAS Kraków)
+**Prepared by:** Aman (PhD Student, ICSC PAS Kraków)
 **Supervisor:** Prof. Barbara Jachimska
 
 ---
