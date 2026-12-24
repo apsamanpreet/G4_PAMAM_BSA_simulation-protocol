@@ -14,7 +14,6 @@ Supervisor: Prof. Barbara Jachimska.
 |---|---|
 | `G4_BSA_simulation_protocol_guide.md` | The protocol: every stage, its `.mdp` file, its outputs and why it is there |
 | `mdp/` | The 15 parameter files used, in the order the protocol runs them |
-| `mdp/not_used/` | Three parameter files present in the working directory but not used in this protocol (guide, §8) |
 | `scripts/job_g4bsa.sh` | The SLURM job script |
 | `scripts/new_merge.py` | Merges two `.gro` files into one system with five integrity checks |
 
@@ -33,12 +32,14 @@ throughout it.
 | Production | 520 ns |
 | Cluster | PLGrid Athena, `plgrid-gpu-a100` |
 
-## Checks still open
+## Status
 
-The guide's §9 lists points to confirm against the run before this record is
-final — among them the `-DDPOSRES` / `#ifdef POSRES` macro name, the
-`-maxwarn 1` suppressed warning, and stale comment headers in four `.mdp`
-files. Settings are correct in each case; the comments are not.
+Work in progress — protocol not final. The guide's §9 lists the checks still to
+be completed.
+
+## Licence and citation
+
+MIT licence, see `LICENSE`. To cite, see `CITATION.cff`.
 
 ## Funding and acknowledgement
 

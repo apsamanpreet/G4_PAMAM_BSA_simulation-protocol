@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "G4 PAMAM + BSA — GROMACS simulation protocol"
+type: software
+authors:
+  - family-names: "Singh"
+    given-names: "Aman Preet"
+    affiliation: "Jerzy Haber Institute of Catalysis and Surface Chemistry, Polish Academy of Sciences, Kraków, Poland"
+repository-code: "https://github.com/apsamanpreet/G4_PAMAM_BSA_simulation-protocol"
+license: MIT

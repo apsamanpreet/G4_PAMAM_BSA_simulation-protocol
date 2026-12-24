@@ -3,7 +3,7 @@
 #SBATCH --output=md_extension.out
 #SBATCH --error=md_extension.err
 #SBATCH --partition=plgrid-gpu-a100
-#SBATCH --account=plgmembranesimu-gpu-a100
+#SBATCH --account=<your-plgrid-account>
 #SBATCH --nodes=1
 #SBATCH --ntasks=12
 #SBATCH --gres=gpu:1
@@ -11,13 +11,13 @@
 
 # --- Email Notifications ---
 #SBATCH --mail-type=BEGIN,END,FAIL,TIME_LIMIT
-#SBATCH --mail-user=csioaman@gmail.com
+#SBATCH --mail-user=<your-email>
 
 # Load required modules
 module load GCC/14.2.0 SciPy-bundle/2025.06 OpenMPI/5.0.7 Perl/5.40.0 GROMACS/2026.2-CUDA-12.8.0
 
 # Set directory
-cd /net/tscratch/people/plgaman/nano/1dendrimer_protein
+cd <your-working-directory>
 
 #gmx grompp -f pre_energy_minimization.mdp -p 1topol.top -c 1system_sol_ions.gro -r 1system_sol_ions.gro -n 1index.ndx -o 1pre_em.tpr -maxwarn 1
 #gmx mdrun -deffnm 1pre_em
